@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Disease Predictor Dashboard</title>
+    <style>
+      /* General page styling */
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f7f9;
+        margin: 0;
+        padding: 0;
+        color: #333;
+      }
+
+      /* Heading */
+      h2 {
+        text-align: center;
+        color: #2c3e50;
+        margin-top: 30px;
+        font-size: 28px;
+        font-weight: 600;
+      }
+
+      /* Form container */
+      form {
+        max-width: 500px;
+        margin: 40px auto;
+        padding: 30px;
+        background: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Labels */
+      label {
+        display: block;
+        font-weight: 500;
+        margin-bottom: 8px;
+        color: #34495e;
+      }
+
+      /* Input fields */
+      input[type="text"] {
+        width: 100%;
+        padding: 10px 12px;
+        margin-bottom: 20px;
+        border: 1px solid #ccd0d5;
+        border-radius: 6px;
+        font-size: 14px;
+        transition: border-color 0.3s ease;
+      }
+
+      input[type="text"]:focus {
+        border-color: #3498db;
+        outline: none;
+        box-shadow: 0 0 6px rgba(52, 152, 219, 0.3);
+      }
+
+      /* Submit button */
+      input[type="submit"] {
+        width: 100%;
+        padding: 12px;
+        background-color: #3498db;
+        border: none;
+        border-radius: 6px;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      input[type="submit"]:hover {
+        background-color: #2980b9;
+      }
+
+      /* Error message */
+      p[style*="color: red"] {
+        text-align: center;
+        font-weight: 500;
+        margin-top: 20px;
+        color: #e74c3c !important;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2>Disease Prediction System</h2>
+
+    <form action="/predict/" method="post">
+      {% csrf_token %}
+
+      <label>Symptom 1:</label>
+      <input
+        type="text"
+        name="symptoms"
+        placeholder="Enter symptom"
+      /><br /><br />
+
+      <label>Symptom 2:</label>
+      <input
+        type="text"
+        name="symptoms"
+        placeholder="Enter symptom"
+      /><br /><br />
+
+      <label>Symptom 3:</label>
+      <input
+        type="text"
+        name="symptoms"
+        placeholder="Enter symptom"
+      /><br /><br />
+
+      <label>Symptom 4:</label>
+      <input
+        type="text"
+        name="symptoms"
+        placeholder="Enter symptom"
+      /><br /><br />
+
+      <input type="submit" value="Predict Disease" />
+    </form>
+
+    {% if error %}
+    <p style="color: red">{{ error }}</p>
+    {% endif %}
+  </body>
+</html>
