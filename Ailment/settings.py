@@ -119,3 +119,19 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
+
+# Add this near your ALLOWED_HOSTS setting
+CSRF_TRUSTED_ORIGINS = [
+    'https://diseasepredictor-production-2675.up.railway.app',
+    'https://*.railway.app',  # Optional: Tracks any subdomains you generate
+]
+
+
+ALLOWED_HOSTS = [
+    'diseasepredictor-production-2675.up.railway.app',
+    'localhost',
+    '127.0.0.1',
+]
+
+# Add this anywhere in settings.py
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
