@@ -131,6 +131,7 @@ ALLOWED_HOSTS = [
     'diseasepredictor-production-2675.up.railway.app',
     'localhost',
     '127.0.0.1',
+    'disease-predictor-five.vercel.app'
 ]
 
 # Add this anywhere in settings.py
